@@ -1,0 +1,24 @@
+name: Weekly Leaderboard Reset
+
+on:
+  schedule:
+    # 每週一台灣時間早上 08:00 自動執行（UTC 00:00）
+    - cron: '0 0 * * 1'
+  workflow_dispatch: # 保留手動一鍵觸發按鈕
+
+permissions:
+  contents: write
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reset leaderboard.json
+        run: |
+          echo "[]" > leaderboard.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add leaderboard.json
+          git commit -m "chore: weekly leaderboard reset" || exit 0
+          git push
