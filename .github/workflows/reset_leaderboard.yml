@@ -2,9 +2,9 @@ name: Weekly Leaderboard Reset
 
 on:
   schedule:
-    # 每週一台灣時間早上 08:00 自動執行（UTC 00:00）
+    # 每週一台灣時間早上 08:00 自動更新
     - cron: '0 0 * * 1'
-  workflow_dispatch: # 保留手動一鍵觸發按鈕
+  workflow_dispatch: # 保留手動
 
 permissions:
   contents: write
