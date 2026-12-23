@@ -434,36 +434,5 @@ frameborder="1"
 
     </script>
 
-<!-- 右下角全螢幕按鈕 -->
-<button id="fs-btn" style="
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 9999;
-  padding: 8px 14px;
-  font-size: 14px;
-  font-family: sans-serif;
-  color: #e0f7ff;
-  background: rgba(10, 18, 40, 0.75);
-  border: 1px solid #4fc3f7;
-  border-radius: 6px;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-">⛶ 全螢幕</button>
-
-<script>
-  const fsBtn = document.getElementById('fs-btn');
-  fsBtn.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
-    }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    fsBtn.textContent = document.fullscreenElement ? '✕ 退出全螢幕' : '⛶ 全螢幕';
-  });
-</script>    
-
 </body>
 </html>
